@@ -77,6 +77,7 @@ Below a table of each package that should be installed, and its purpose. If you 
 | `waybar`                  | Customizable Wayland bar |
 | `waypaper`                | GUI wallpaper manager |
 | `mpvpaper`                | Used to set a desktop background image or video /wallpaper engine |
+| `socat`                   | Talks to the running `mpvpaper` over its IPC socket — lets `waypaper` switch, mute or pause the wallpaper without a restart |
 | `rofi`                    | A window switcher, application launcher and dmenu replacement (2.0 absorbed the old `rofi-wayland` fork) |
 | `swaync`                  | Graphical notification daemon |
 || `nautilus`                | Graphical file manager (GNOME Files) |

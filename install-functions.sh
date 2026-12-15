@@ -124,7 +124,7 @@ install_packages() {
         hyprland warp-terminal waybar
         swaylock-effects swaylock-fancy rofi wlogout swaync nautilus
         swayidle hypridle uwsm ttf-jetbrains-mono-nerd polkit-gnome starship
-        satty grim slurp pamixer brightnessctl gvfs
+        satty grim slurp pamixer brightnessctl gvfs socat
         bluez bluez-utils blueman nwg-look xfce4-settings
         gnome-themes-extra dracula-icons-git xdg-desktop-portal-hyprland
         hyfetch power-profiles-daemon sddm
