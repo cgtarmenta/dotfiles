@@ -67,13 +67,15 @@ end)
 -- live: mpvpaper never launched on first login, only after a manual
 -- `hyprctl reload`) — so this has to be wired into both events explicitly.
 local function runOnEveryConfigLoad()
-    -- mpvpaper has no IPC and won't replace itself, so re-running it on every
-    -- reload used to just stack another copy on top of the live one. Start the
-    -- new instance, give it half a second to paint, then reap anything older
-    -- than a second: the wallpaper never blinks and only one process survives.
+    -- mpvpaper has no IPC of its own and won't replace itself, so a bare
+    -- `waypaper --restore` here would stack another wallpaper process on top
+    -- of the live one on every reload. There is no hl.exec_cmd_once in the
+    -- Lua API (only hl.exec_cmd), so the guard lives in the shell: restore
+    -- only when no mpvpaper is running, which makes a reload a no-op and
+    -- leaves exactly one instance in charge of the wallpaper.
     -- swaync and wl-gammarelay-rs need no such handling — a second instance
     -- fails to acquire its D-Bus name and exits on its own.
-    hl.exec_cmd_once("waypaper --restore")
+    hl.exec_cmd("pgrep -x mpvpaper >/dev/null || waypaper --restore")
     hl.exec_cmd("swaync")
     -- wl-gammarelay-rs, not plain wl-gammarelay: exposes each output
     -- separately over D-Bus (/outputs/<NAME>), so a multi-monitor desktop

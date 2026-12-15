@@ -248,7 +248,8 @@ Credit to [Shade of a cat](https://shadeofacat.carrd.co/) and [Sevenics](https:/
 > I don't remember why I converted all the backgrounds from png to jpg, it should work either way. Too lazy to check the wiki. 
 
 To add a new wallpaper to hyprland, add a `hl.bind(...)` call for it near the other background binds in [hyprland.lua](./hypr/hyprland.lua), specifying the location of the image.
-To set it at start, change the `mpvpaper` command inside the `hl.on("config.reloaded", ...)` block in the [config](./hypr/hyprland.lua) to the background image. 
+To set it at start, pick the wallpaper in `waypaper` and keep the choice committed in [waypaper/config.ini](./waypaper/config.ini) — the `waypaper --restore` call in the `hl.on("config.reloaded", ...)` block of [hyprland.lua](./hypr/hyprland.lua) replays that config on every login and reload.
+
 
 In the same way you can edit the top line of the [swaylock config](./swaylock/config) to change the background image. 
 
